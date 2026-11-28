@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <title>The Sunken Oubliette — Scene Showcase (Oubliette Engine)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./scene.css">
+</head>
+<body>
+  <div id="viewport">
+    <canvas id="scene-canvas"></canvas>
+  </div>
+
+  <!-- Cinematic Letterbox Bars -->
+  <div id="letterbox-top" class="letterbox top"></div>
+  <div id="letterbox-bottom" class="letterbox bottom"></div>
+
+  <!-- Blasphemous / Hades Style Area & Boss Title Splash -->
+  <div id="cinematic-banner" class="cinematic-banner hidden">
+    <div class="banner-rule"></div>
+    <div id="banner-kicker" class="banner-kicker">SUNKEN OUBLIETTE</div>
+    <div id="banner-title" class="banner-title">THE PENITENT DESCENT</div>
+    <div id="banner-sub" class="banner-sub">Beneath the Drowned Cathedral</div>
+    <div class="banner-rule"></div>
+  </div>
+
+  <!-- HUD Bars -->
+  <div id="hud-bars" class="hud-bars">
+    <div class="bar-shell hp-shell">
+      <div id="ui-hp-lag" class="bar-lag" style="width:100%"></div>
+      <div id="ui-hp" class="bar-fill hp-fill" style="width:100%"></div>
+    </div>
+    <div class="bar-shell stam-shell">
+      <div id="ui-stam" class="bar-fill stam-fill" style="width:100%"></div>
+    </div>
+    <div class="bar-shell ferv-shell">
+      <div id="ui-ferv" class="bar-fill ferv-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- Top-Right Engine Controls -->
+  <div class="hud-actions">
+    <button id="b-qual" class="btn-g">Quality: High</button>
+    <button id="b-debug" class="btn-g">Debug (F3)</button>
+    <button id="b-tele" class="btn-g">Telemetry (Tab)</button>
+    <button id="b-reset" class="btn-g">↻ Restart Scene</button>
+    <button id="b-mute" class="btn-g">🔊 Sound</button>
+  </div>
+
+  <!-- Bottom-Left Gear & Weapon Pill -->
+  <div id="hud-gear" class="hud-gear">
+    <div class="gear-pill">
+      <span class="crimson">♦</span>
+      <span class="lbl">VIAL</span>
+      <span id="ui-flask" class="val crimson">4</span>
+    </div>
+    <div class="gear-pill">
+      <span id="ui-weapon-name" class="gold">Bare Hands</span>
+      <span id="ui-weapon-tag" class="gear-tag">UNARMED</span>
+    </div>
+    <div class="gear-pill">
+      <span id="ui-dash-dot" class="dash-dot"></span>
+      <span class="lbl">DASH</span>
+    </div>
+  </div>
+
+  <!-- Interactive Context Prompt -->
+  <div id="interact-prompt" class="interact-prompt hidden">
+    <span class="key-cap">E</span>
+    <span id="interact-text">Inspect</span>
+  </div>
+
+  <!-- Boss HUD -->
+  <div id="boss-hud" class="hidden">
+    <div class="boss-header">
+      <span id="boss-name" class="boss-name">MALRIK, WARDEN OF ASH</span>
+      <span id="boss-phase-tag" class="boss-phase-tag">PHASE I</span>
+    </div>
+    <div class="boss-shell">
+      <div id="boss-lag" class="bar-lag" style="width:100%"></div>
+      <div id="boss-hp" class="bar-fill hp-fill" style="width:100%"></div>
+    </div>
+    <div class="boss-pips">
+      <span id="pip-1" class="pip active"></span>
+      <span id="pip-2" class="pip active"></span>
+      <span id="pip-3" class="pip active"></span>
+    </div>
+  </div>
+
+  <!-- Story / Cutscene Dialogue Box -->
+  <div id="dialogue-box" class="dialogue-box hidden">
+    <div id="dlg-speaker" class="dlg-speaker">NARRATOR</div>
+    <div id="dlg-text" class="dlg-text"></div>
+    <div id="dlg-choices" class="dlg-choices"></div>
+  </div>
+
+  <!-- Gothic Puzzle Modal -->
+  <div id="puzzle-modal" class="puzzle-modal hidden">
+    <div class="puzzle-card">
+      <div class="puzzle-head">
+        <span id="puz-title" class="puzzle-title">ANCIENT MECHANISM</span>
+        <button id="puz-close" class="btn-g">ESC · Step Back</button>
+      </div>
+      <p id="puz-desc" class="puzzle-desc"></p>
+      <div id="puz-body" class="puzzle-body"></div>
+      <div id="puz-status" class="puzzle-status"></div>
+    </div>
+  </div>
+
+  <!-- Telemetry Panel -->
+  <div id="tele" class="hidden">
+    <div class="tele-h"><span>ENGINE TELEMETRY</span><span id="t-fps">60 FPS</span></div>
+    <div class="tele-r"><span>ANIM STATE</span><span id="t-st" class="tele-v">idle</span></div>
+    <div class="tele-r"><span>ZONE / MODE</span><span id="t-mode" class="tele-v">—</span></div>
+    <div class="tele-r"><span>TECH</span><span id="t-tech" class="tele-v">—</span></div>
+    <div class="tele-r"><span>CPU STEP / MEM</span><span id="t-tr" class="tele-v">0ms</span></div>
+    <div class="tele-r"><span>ASSETS / CULLED</span><span id="t-as" class="tele-v">0 | 0</span></div>
+    <div class="tele-r"><span>TARGET POISE</span><span id="t-po" class="tele-v">—</span></div>
+  </div>
+
+  <!-- Title / Death / Victory Overlay -->
+  <div id="overlay" class="overlay">
+    <div class="ov-crest">✦ OUBLIETTE ENGINE SHOWCASE ✦</div>
+    <div id="ov-title" class="ov-title">The Sunken Oubliette</div>
+    <div id="ov-sub" class="ov-sub">Click or Press Any Key to Begin the Descent — A/D Move · Space Jump · W/S Ladders · E Interact · J/LMB Strike · K/RMB Parry · Shift Dash · R Vial · F3 Debug</div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

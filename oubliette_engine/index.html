@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <title>Oubliette of Ash — Engine Core (v1.0)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="viewport"></div>
+
+  <div class="hud-bars">
+    <div class="bar-shell hp-shell">
+      <div id="ui-hp-lag" class="bar-lag" style="width:100%"></div>
+      <div id="ui-hp" class="bar-fill hp-fill" style="width:100%"></div>
+    </div>
+    <div class="bar-shell stam-shell">
+      <div id="ui-stam" class="bar-fill stam-fill" style="width:100%"></div>
+    </div>
+    <div class="bar-shell ferv-shell">
+      <div id="ui-ferv" class="bar-fill ferv-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="hud-actions">
+    <button id="b-qual" class="btn-g">Quality: High</button>
+    <button id="b-debug" class="btn-g">Debug (F3)</button>
+    <button id="b-tele" class="btn-g">Telemetry (Tab)</button>
+    <button id="b-reset" class="btn-g">↻ Reset</button>
+    <button id="b-mute" class="btn-g">🔊 Sound</button>
+  </div>
+
+  <div class="hud-gear">
+    <div class="gear-pill">
+      <span class="crimson">♦</span>
+      <span class="lbl">VIAL</span>
+      <span id="ui-flask" class="val crimson">4</span>
+    </div>
+    <div class="gear-pill">
+      <span class="gold">Vespera's Needle</span>
+      <span class="gear-tag">PENITENT</span>
+    </div>
+    <div class="gear-pill">
+      <span id="ui-dash-dot" class="dash-dot"></span>
+      <span class="lbl">DASH</span>
+    </div>
+  </div>
+
+  <div id="boss-hud" class="hidden">
+    <div id="boss-name" class="boss-name">WARDEN-CONFESSOR</div>
+    <div class="boss-shell">
+      <div id="boss-lag" class="bar-lag" style="width:100%"></div>
+      <div id="boss-hp" class="bar-fill hp-fill" style="width:100%"></div>
+    </div>
+  </div>
+
+  <div id="tele" class="hidden">
+    <div class="tele-h"><span>ENGINE TELEMETRY</span><span id="t-fps">60 FPS</span></div>
+    <div class="tele-r"><span>ANIM STATE</span><span id="t-st" class="tele-v">idle</span></div>
+    <div class="tele-r"><span>TECH</span><span id="t-tech" class="tele-v">—</span></div>
+    <div class="tele-r"><span>CPU STEP / MEM</span><span id="t-tr" class="tele-v">0ms</span></div>
+    <div class="tele-r"><span>ASSETS / CULLED</span><span id="t-as" class="tele-v">0 | 0</span></div>
+    <div class="tele-r"><span>TARGET POISE</span><span id="t-po" class="tele-v">—</span></div>
+  </div>
+
+  <div id="overlay" class="overlay">
+    <div id="ov-title" class="ov-title">Oubliette of Ash</div>
+    <div id="ov-sub" class="ov-sub">Click or Press Any Key — A/D Move · Space Jump · W/S Ladders · J/LMB Strike · K/RMB Parry · Shift Dash · F3 Debug</div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

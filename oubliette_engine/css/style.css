@@ -1,0 +1,88 @@
+:root {
+  --gold: #d4af6a;
+  --crimson: #b82937;
+  --panel: rgba(11, 9, 15, 0.92);
+  --border: rgba(212, 175, 106, 0.38);
+  --text: #e8dfd1;
+  --muted: #9b9082;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+html, body, #viewport {
+  width: 100%; height: 100%; background: #050408; overflow: hidden;
+  color: var(--text); font-family: 'IM Fell English', Georgia, serif;
+}
+canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+
+.hud-bars {
+  position: absolute; top: 18px; left: 22px; display: flex; flex-direction: column; gap: 5px;
+  z-index: 15; pointer-events: none;
+}
+.bar-shell { background: rgba(6, 5, 8, 0.9); border: 1px solid rgba(212, 175, 106, 0.25); position: relative; overflow: hidden; }
+.hp-shell { width: 250px; height: 10px; }
+.stam-shell { width: 175px; height: 6px; }
+.ferv-shell { width: 145px; height: 5px; }
+.bar-lag { position: absolute; inset: 0; background: #d9a84a; transition: width 0.22s ease-out; }
+.bar-fill { position: relative; height: 100%; }
+.hp-fill { background: linear-gradient(90deg, #7c1824, #c93342); }
+.stam-fill { background: #7ea888; }
+.ferv-fill { background: linear-gradient(90deg, #3b82f6, #7dd3fc); }
+
+.hud-actions {
+  position: absolute; top: 14px; right: 16px; display: flex; gap: 6px; z-index: 20;
+}
+.btn-g {
+  background: var(--panel); color: var(--text); border: 1px solid var(--border);
+  padding: 5px 9px; border-radius: 3px; font-family: 'Cinzel', serif; font-size: 11px;
+  letter-spacing: 0.05em; cursor: pointer; transition: border-color .15s, color .15s;
+}
+.btn-g:hover, .btn-g.active { border-color: var(--gold); color: var(--gold); }
+
+.hud-gear {
+  position: absolute; bottom: 14px; left: 18px; display: flex; align-items: center; gap: 8px;
+  z-index: 15; pointer-events: none;
+}
+.gear-pill {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 3px;
+  padding: 5px 10px; display: flex; align-items: center; gap: 7px; font-size: 13px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+}
+.lbl { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.08em; }
+.val { font-family: 'Cinzel', serif; font-weight: 700; }
+.crimson { color: #f87171; }
+.gold { font-family: 'Cinzel', serif; color: var(--gold); }
+.gear-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 1px 5px; border-radius: 2px;
+  background: rgba(212,175,106,0.14); color: var(--gold); border: 1px solid rgba(212,175,106,0.3);
+}
+.dash-dot { width: 8px; height: 8px; border-radius: 50%; background: #5eead4; box-shadow: 0 0 8px #5eead4; }
+.dash-dot.cd { background: #475569; box-shadow: none; opacity: 0.5; }
+
+#boss-hud {
+  position: absolute; bottom: 56px; left: 50%; transform: translateX(-50%);
+  width: min(460px, calc(100% - 40px)); z-index: 14; pointer-events: none; transition: opacity .3s;
+}
+#boss-hud.hidden { opacity: 0; }
+.boss-name {
+  font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.14em; color: var(--gold);
+  text-shadow: 0 2px 6px #000; margin-bottom: 4px; text-align: center;
+}
+.boss-shell { height: 10px; background: rgba(8,6,11,0.9); border: 1px solid var(--gold); position: relative; overflow: hidden; }
+
+#tele {
+  position: absolute; top: 50px; right: 16px; width: 260px; background: var(--panel);
+  border: 1px solid var(--border); border-radius: 4px; padding: 9px 11px; z-index: 15;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; pointer-events: none;
+}
+#tele.hidden { display: none; }
+.tele-h { display: flex; justify-content: space-between; color: var(--gold); border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 4px; margin-bottom: 5px; }
+.tele-r { display: flex; justify-content: space-between; margin: 2px 0; color: #bdb3a4; }
+.tele-v { color: #fff; }
+
+.overlay {
+  position: absolute; inset: 0; background: rgba(3, 2, 5, 0.62);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 30; text-align: center; padding: 24px; transition: opacity .35s;
+}
+.overlay.hidden { opacity: 0; pointer-events: none; }
+.ov-title { font-size: clamp(32px, 5vw, 56px); font-style: italic; color: #e2d6c4; margin-bottom: 10px; text-shadow: 0 4px 18px #000; }
+.ov-sub { font-size: 14px; font-style: italic; color: rgba(226, 214, 196, 0.78); max-width: 600px; }
